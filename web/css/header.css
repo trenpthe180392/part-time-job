@@ -1,0 +1,71 @@
+/* Header tổng thể */
+.header {
+    background-color: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 50px;
+    font-family: Arial, sans-serif;
+}
+
+/* Logo */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Ô tìm kiếm ở giữa */
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 30px;
+    overflow: hidden;
+    width: 400px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.search-box button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.search-box button i {
+    color: black;
+    font-size: 18px;
+}
+
+/* Menu bên phải */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 16px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+}
+
+.nav-right a:hover {
+    color: #ccc;
+}
+
+.nav-right i {
+    font-size: 18px;
+}

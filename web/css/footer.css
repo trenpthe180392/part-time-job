@@ -1,0 +1,80 @@
+.footer {
+    background-color: #000;
+    color: white;
+    padding: 40px 60px 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Bố cục chính của footer */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* Cột */
+.footer-column h3,
+.footer-column h4 {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.footer-column p {
+    line-height: 1.6;
+    color: #ddd;
+}
+
+/* Liên kết nhanh */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: white;
+}
+
+/* Icon liên hệ */
+.footer-column i {
+    margin-right: 8px;
+}
+
+/* Mạng xã hội */
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 18px;
+    border: 1px solid white;
+    border-radius: 50%;
+    padding: 8px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+    background: white;
+    color: black;
+}
+
+/* Dòng cuối cùng */
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+    font-size: 14px;
+    color: #aaa;
+}
