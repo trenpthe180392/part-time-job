@@ -32,7 +32,7 @@ public class Login extends HttpServlet {
         if (user != null) {
             HttpSession session = request.getSession();
             session.setAttribute("account", user);
-            response.sendRedirect("jsp/home.jsp");
+            response.sendRedirect(request.getContextPath() + "/home");
         } else {
             request.setAttribute("error", "Email hoặc mật khẩu không chính xác!");
             request.getRequestDispatcher("jsp/login.jsp").forward(request, response);

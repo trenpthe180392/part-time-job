@@ -23,7 +23,6 @@
         <p>Chưa có tài khoản? 
             <a href="${pageContext.request.contextPath}/Register">Đăng ký ngay</a>
         </p>
+            <%@ include file="../include/footer.jsp" %>
     </body>
-    <%@ include file="../include/footer.jsp" %>
-
 </html>

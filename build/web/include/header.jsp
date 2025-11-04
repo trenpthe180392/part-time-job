@@ -8,12 +8,16 @@
 
 <div class="header">
     <!-- Logo -->
-    <div class="logo">Part-time Job</div>
+<div class="logo" onclick="window.location.href='${pageContext.request.contextPath}/home'">
+    Part-time Job
+</div>
 
-    <!-- Thanh tìm kiếm -->
     <div class="search-box">
-        <input type="text" placeholder="Search...">
-        <button><i class="fa fa-search"></i></button>
+        <form action="${pageContext.request.contextPath}/search" method="get" class="search-box">
+            <input type="text" name="keyword" placeholder="Tìm việc làm..." 
+                   value="${param.keyword != null ? param.keyword : ''}">
+            <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
     </div>
 
     <!-- Menu bên phải -->

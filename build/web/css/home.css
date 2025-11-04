@@ -1,0 +1,100 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 10;
+}
+
+.job-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.job-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.job-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    margin-right: 20px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.job-info h3 {
+    margin: 0 0 5px 0;
+    color: #0078d7;
+}
+
+.job-info p {
+    margin: 3px 0;
+    color: #555;
+}
+
+.job-info p strong {
+    color: #000;
+}
+.filter-container {
+  background: #fff;
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.filter-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-form select,
+.filter-form button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.btn-search {
+  background-color: #5b5bf0;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-search:hover {
+  opacity: 0.9;
+}
+
+.post-section {
+  display: flex;
+  justify-content: center;
+  background-color: #f7f7f7;
+  padding: 30px 0;
+}
+.post-list {
+  width: 1000px;          /* độ rộng hợp lý */
+  max-width: 90%;        /* không bị tràn màn hình nhỏ */
+}
