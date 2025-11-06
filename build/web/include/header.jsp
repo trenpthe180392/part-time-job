@@ -8,9 +8,9 @@
 
 <div class="header">
     <!-- Logo -->
-<div class="logo" onclick="window.location.href='${pageContext.request.contextPath}/home'">
-    Part-time Job
-</div>
+    <div class="logo" onclick="window.location.href = '${pageContext.request.contextPath}/home'">
+        Part-time Job
+    </div>
 
     <div class="search-box">
         <form action="${pageContext.request.contextPath}/search" method="get" class="search-box">
@@ -34,6 +34,11 @@
         <!-- Nếu đã đăng nhập -->
         <c:if test="${not empty account}">
             <span>Xin chào, ${account.fullName}</span>
+
+            <!-- Link đến trang xem đơn ứng tuyển -->
+            <a href="${pageContext.request.contextPath}/MyApplication">
+                <i class="fa-solid fa-file-lines"></i> My Applications
+            </a>
             <a href="${pageContext.request.contextPath}/Logout">
                 <i class="fa-solid fa-right-from-bracket"></i> Logout
             </a>

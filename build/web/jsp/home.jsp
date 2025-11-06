@@ -42,16 +42,18 @@
 <div class="post-section">
     <div class="post-list">
         <c:forEach var="p" items="${posts}">
-            <div class="job-card">
-                <img src="${p.thumbnail}" alt="thumbnail" width="80" height="80">
-                <div class="job-info">
-                    <h3>${p.job.title}</h3>
-                    <p>${p.description}</p>
-                    <p>Ngành: ${p.category.name}</p>
-                    <p>Địa điểm: ${p.job.location}</p>
-                    <p>Lương: ${p.job.salary}đ</p>
+            <a href="${pageContext.request.contextPath}/JobDetail?jobId=${p.job.id}" class="job-card-link">
+                <div class="job-card">
+                    <img src="${p.thumbnail}" alt="thumbnail" width="80" height="80">
+                    <div class="job-info">
+                        <h3>${p.job.title}</h3>
+                        <p>${p.description}</p>
+                        <p>Ngành: ${p.category.name}</p>
+                        <p>Địa điểm: ${p.job.location}</p>
+                        <p>Lương: ${p.job.salary}đ</p>
+                    </div>
                 </div>
-            </div>
+            </a>
         </c:forEach>
     </div>
 </div>

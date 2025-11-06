@@ -6,7 +6,7 @@ public class Post {
     private int id;
     private String thumbnail;
     private String description;
-    private int status;
+    private String status; // đổi int -> String
     private Date updateDate;
     private User user;
     private Job job;
@@ -15,7 +15,7 @@ public class Post {
     public Post() {
     }
 
-    public Post(int id, String thumbnail, String description, int status, Date updateDate,
+    public Post(int id, String thumbnail, String description, String status, Date updateDate,
                 User user, Job job, JobCategory category) {
         this.id = id;
         this.thumbnail = thumbnail;
@@ -27,8 +27,7 @@ public class Post {
         this.category = category;
     }
 
-    // Constructor khi thêm mới (chưa có id)
-    public Post(String thumbnail, String description, int status, Date updateDate,
+    public Post(String thumbnail, String description, String status, Date updateDate,
                 User user, Job job, JobCategory category) {
         this.thumbnail = thumbnail;
         this.description = description;
@@ -64,11 +63,11 @@ public class Post {
         this.description = description;
     }
 
-    public int getStatus() {
+    public String getStatus() {
         return status;
     }
 
-    public void setStatus(int status) {
+    public void setStatus(String status) {
         this.status = status;
     }
 
@@ -110,7 +109,7 @@ public class Post {
                 "id=" + id +
                 ", thumbnail='" + thumbnail + '\'' +
                 ", description='" + description + '\'' +
-                ", status=" + status +
+                ", status='" + status + '\'' +
                 ", updateDate=" + updateDate +
                 ", user=" + (user != null ? user.getFullName() : "null") +
                 ", job=" + (job != null ? job.getTitle() : "null") +

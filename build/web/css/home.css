@@ -27,9 +27,15 @@ h2 {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.job-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
 .job-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
 }
 
 .job-card img {

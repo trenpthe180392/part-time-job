@@ -37,7 +37,7 @@ public class Register extends HttpServlet {
             return;
         }
 
-        User newUser = new User(fullName, gender, email, mobile, password, null, 2);
+        User newUser = new User(fullName, gender, email, mobile, password, null, 3);
 
         boolean success = userDAO.insertUser(newUser);
 

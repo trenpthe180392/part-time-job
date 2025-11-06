@@ -3,22 +3,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package dal;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import model.Job;
+import model.JobCategory;
+
 /**
  *
  * @author Acer
  */
-public class JobDAO extends DBContext{
+public class JobDAO extends DBContext {
+
     public List<String> getAllLocations() {
         List<String> list = new ArrayList<>();
         String sql = "SELECT DISTINCT location FROM job WHERE location IS NOT NULL AND location <> ''";
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 list.add(rs.getString("location"));
             }
@@ -27,4 +31,43 @@ public class JobDAO extends DBContext{
         }
         return list;
     }
+
+    public Job getJobById(int id) {
+        String sql = "SELECT j.*, c.name AS category_name, c.description AS category_description "
+                + "FROM job j "
+                + "JOIN job_category c ON j.job_categoryid = c.id "
+                + "WHERE j.id = ?";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    JobCategory category = new JobCategory(
+                            rs.getInt("job_categoryid"),
+                            rs.getString("category_name"),
+                            rs.getString("category_description")
+                    );
+
+                    Job job = new Job(
+                            rs.getInt("id"),
+                            rs.getString("title"),
+                            rs.getString("description"),
+                            rs.getString("requirements"),
+                            rs.getDouble("salary"),
+                            rs.getString("location"),
+                            rs.getString("working_hours"),
+                            rs.getDate("created_at"),
+                            rs.getDate("updated_at"),
+                            category
+                    );
+
+                    return job;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 }

@@ -1,37 +1,60 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
+    <meta charset="UTF-8">
     <title>Đăng ký</title>
     <%@ include file="../include/header.jsp" %>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/register.css">
 </head>
 <body>
-    <h2>Đăng ký</h2>
-    <form action="${pageContext.request.contextPath}/Register" method="post">
-        <label>Họ và tên:</label>
-        <input type="text" name="fullName" required><br>
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Đăng ký tài khoản</h2>
 
-        <label>Giới tính:</label>
-        <select name="gender" required>
-            <option value="Male">Nam</option>
-            <option value="Female">Nữ</option>
-        </select><br>
+            <form action="${pageContext.request.contextPath}/Register" method="post">
+                <div class="form-group">
+                    <label for="fullName">Họ và tên:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
 
-        <label>Email:</label>
-        <input type="email" name="email" required><br>
+                <div class="form-group">
+                    <label for="gender">Giới tính:</label>
+                    <select id="gender" name="gender" required>
+                        <option value="Male">Nam</option>
+                        <option value="Female">Nữ</option>
+                    </select>
+                </div>
 
-        <label>Số điện thoại:</label>
-        <input type="text" name="mobile" required><br>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
 
-        <label>Mật khẩu:</label>
-        <input type="password" name="password" required><br>
+                <div class="form-group">
+                    <label for="mobile">Số điện thoại:</label>
+                    <input type="text" id="mobile" name="mobile" required>
+                </div>
 
-        <button type="submit">Đăng ký</button>
-    </form>
+                <div class="form-group">
+                    <label for="password">Mật khẩu:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
 
-    <% if (request.getAttribute("error") != null) { %>
-        <p style="color:red"><%= request.getAttribute("error") %></p>
-    <% } %>
+                <button type="submit" class="btn-register">Đăng ký</button>
+            </form>
+
+            <% if (request.getAttribute("error") != null) { %>
+                <p class="error"><%= request.getAttribute("error") %></p>
+            <% } %>
+
+            <div class="login-link">
+                <p>Đã có tài khoản?
+                    <a href="${pageContext.request.contextPath}/Login">Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+    </div>
 </body>
 <%@ include file="../include/footer.jsp" %>
 </html>

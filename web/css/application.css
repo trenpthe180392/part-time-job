@@ -1,0 +1,43 @@
+.apply-container {
+    width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: sans-serif;
+}
+
+.apply-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.apply-container label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.apply-container input[type="file"],
+.apply-container input[type="date"],
+.apply-container textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.apply-container button {
+    margin-top: 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.apply-container button:hover {
+    background-color: #218838;
+}

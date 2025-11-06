@@ -1,0 +1,166 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Container chính */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+/* Hộp đăng nhập */
+.login-box {
+    display: flex;
+    flex-direction: row;
+    background-color: #fff;
+    width: 900px;
+    height: 520px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Bên trái: form */
+.login-form {
+    flex: 1;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.icon-user {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.icon-user img {
+    width: 80px;
+}
+
+/* Label và input */
+label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-box {
+    position: relative;
+    margin-bottom: 18px;
+    padding:0px 85px 0px 0px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 45px 12px 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background-color: #f3f4f6;
+    color: #111827;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.input-box input:focus {
+    border-color: #6366f1;
+    background-color: #fff;
+}
+
+.input-box .icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+}
+
+.input-box .icon img {
+    width: 20px;
+    opacity: 0.8;
+}
+
+/* Nút login */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #6366f1;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #4f46e5;
+}
+
+/* Forgot + Register */
+.extra-links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.forgot {
+    margin-bottom: 10px;
+}
+
+.forgot a {
+    text-decoration: none;
+    color: #6366f1;
+    font-size: 13px;
+}
+
+.forgot a:hover {
+    text-decoration: underline;
+}
+
+.register {
+    font-size: 14px;
+}
+
+.register a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* Bên phải: ảnh */
+.login-image {
+    flex: 1;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-box {
+        flex-direction: column;
+        width: 95%;
+        height: auto;
+    }
+
+    .login-image {
+        display: none;
+    }
+
+    .login-form {
+        padding: 30px;
+    }
+}

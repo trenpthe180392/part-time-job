@@ -1,0 +1,60 @@
+.container {
+    width: 80%;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+.application-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.application-card h3 {
+    color: #1c9a43;
+    margin-bottom: 10px;
+}
+
+.application-card p {
+    margin: 5px 0;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions input,
+.actions textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.buttons button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.buttons button[name='action'][value='update'] {
+    background-color: #1c9a43;
+    color: white;
+}
+
+.buttons .delete {
+    background-color: #d32f2f;
+    color: white;
+}

@@ -32,7 +32,24 @@ public class Login extends HttpServlet {
         if (user != null) {
             HttpSession session = request.getSession();
             session.setAttribute("account", user);
-            response.sendRedirect(request.getContextPath() + "/home");
+
+            // Phân quyền theo roleid
+            int role = user.getRoleId();
+            switch (role) {
+                case 1: // Admin
+                    response.sendRedirect(request.getContextPath() + "/admin/dashboard");
+                    break;
+                case 2: // Employee (người đăng tin)
+                    response.sendRedirect(request.getContextPath() + "/employee/home");
+                    break;
+                case 3: // Student (ứng viên)
+                    response.sendRedirect(request.getContextPath() + "/home");
+                    break;
+                default:
+                    // Nếu role không xác định
+                    response.sendRedirect(request.getContextPath() + "/home");
+                    break;
+            }
         } else {
             request.setAttribute("error", "Email hoặc mật khẩu không chính xác!");
             request.getRequestDispatcher("jsp/login.jsp").forward(request, response);

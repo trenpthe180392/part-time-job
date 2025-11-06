@@ -1,0 +1,120 @@
+/* Reset cơ bản */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Đảm bảo footer không dính */
+.register-container {
+    flex: 1; /* đẩy footer xuống cuối */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0; /* thêm khoảng cách trên dưới */
+}
+
+/* Khung đăng ký */
+.register-box {
+    background-color: #fff;
+    padding: 40px 60px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    width: 420px;
+    box-sizing: border-box;
+}
+
+/* Tiêu đề */
+.register-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #111827;
+}
+
+/* Form nhóm */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #111827;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: #f3f4f6;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #6366f1;
+    background-color: #fff;
+}
+
+/* Nút đăng ký */
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: #6366f1;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-register:hover {
+    background-color: #4f46e5;
+}
+
+/* Lỗi */
+.error {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Link đăng nhập */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .register-box {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    .register-container {
+        padding: 40px 0;
+    }
+}

@@ -33,8 +33,7 @@ public class PostDAO extends DBContext {
             ORDER BY p.id DESC
         """;
 
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 JobCategory category = new JobCategory(
@@ -73,8 +72,7 @@ public class PostDAO extends DBContext {
     public List<String> getAllLocations() {
         List<String> list = new ArrayList<>();
         String sql = "SELECT DISTINCT location FROM job WHERE location IS NOT NULL ORDER BY location ASC";
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 list.add(rs.getString("location"));
             }
@@ -90,8 +88,7 @@ public class PostDAO extends DBContext {
     public List<JobCategory> getAllCategories() {
         List<JobCategory> list = new ArrayList<>();
         String sql = "SELECT id, name FROM job_category ORDER BY name";
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 JobCategory c = new JobCategory();
                 c.setId(rs.getInt("id"));
@@ -110,8 +107,7 @@ public class PostDAO extends DBContext {
     public List<Double> getAllSalaries() {
         List<Double> list = new ArrayList<>();
         String sql = "SELECT DISTINCT salary FROM job WHERE salary IS NOT NULL ORDER BY salary ASC";
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 list.add(rs.getDouble("salary"));
             }
@@ -190,6 +186,49 @@ public class PostDAO extends DBContext {
 
                 list.add(post);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public List<Post> getPostsByUser(int userId) {
+        List<Post> list = new ArrayList<>();
+        String sql = """
+        SELECT p.id, p.thumbnail, p.description, p.status, p.updateDate,
+               j.id AS job_id, j.title AS job_title,
+               jc.id AS category_id, jc.name AS category_name
+        FROM post p
+        JOIN job j ON p.jobid = j.id
+        LEFT JOIN job_category jc ON p.job_category_id = jc.id
+        WHERE p.userid = ?
+    """;
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Post p = new Post();
+                p.setId(rs.getInt("id"));
+                p.setThumbnail(rs.getString("thumbnail"));
+                p.setDescription(rs.getString("description"));
+                p.setStatus(rs.getString("status")); // sửa: kiểu String
+                p.setUpdateDate(rs.getDate("updateDate"));
+
+                Job job = new Job();
+                job.setId(rs.getInt("job_id"));
+                job.setTitle(rs.getString("job_title"));
+                p.setJob(job);
+
+                JobCategory jc = new JobCategory();
+                jc.setId(rs.getInt("category_id"));
+                jc.setName(rs.getString("category_name"));
+                p.setCategory(jc);
+
+                list.add(p);
+            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
