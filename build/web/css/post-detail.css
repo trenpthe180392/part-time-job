@@ -1,5 +1,3 @@
-/* post-detail.css */
-
 /* Container chung */
 .container {
     max-width: 900px;
@@ -98,4 +96,16 @@
     .applications-table, .applications-table th, .applications-table td {
         font-size: 14px;
     }
+}
+.edit-button {
+    padding: 8px 16px;
+    background: #007bff;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background: #0056b3;
 }

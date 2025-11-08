@@ -6,9 +6,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <div class="header">
-    <div class="logo" onclick="window.location.href = '${pageContext.request.contextPath}/home'">
+    <c:choose>
+        <c:when test="${sessionScope.account.roleId == 1}">
+            <c:set var="homeUrl" value="/admin/users"/>
+        </c:when>
+
+        <c:when test="${sessionScope.account.roleId == 2}">
+            <c:set var="homeUrl" value="/employee/home"/>
+        </c:when>
+
+        <c:otherwise>
+            <c:set var="homeUrl" value="/home"/>  <!-- roleId = 3 hoặc chưa login -->
+        </c:otherwise>
+    </c:choose>
+
+    <div class="logo"
+         onclick="window.location.href = '${pageContext.request.contextPath}${homeUrl}'">
         Part-time Job
     </div>
+
 
     <div class="search-box">
         <form action="${pageContext.request.contextPath}/search" method="get" class="search-box">
@@ -32,6 +48,10 @@
             <c:choose>
                 <c:when test="${account.roleId == 1}">
                     <span class="role">(Admin)</span>
+                    <!-- Link sang servlet JobListServlet -->
+                    <a href="${pageContext.request.contextPath}/admin/jobs">
+                        <i class="fa-solid fa-briefcase"></i> Danh sách Job
+                    </a>
                 </c:when>
                 <c:when test="${account.roleId == 2}">
                     <span class="role">(Employee)</span>
@@ -44,7 +64,7 @@
                 </c:otherwise>
             </c:choose>
 
-            <c:if test="${account.roleId != 2}">
+            <c:if test="${account.roleId == 3}">
                 <a href="${pageContext.request.contextPath}/MyApplication">
                     <i class="fa-solid fa-file-lines"></i> My Applications
                 </a>

@@ -22,11 +22,19 @@ public class Register extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
+
         String fullName = request.getParameter("fullName");
         String gender = request.getParameter("gender");
         String email = request.getParameter("email");
         String mobile = request.getParameter("mobile");
         String password = request.getParameter("password");
+
+        // Validate số điện thoại (chỉ gồm 10-11 chữ số)
+        if (mobile == null || !mobile.matches("\\d{10,11}")) {
+            request.setAttribute("error", "Số điện thoại không hợp lệ! Vui lòng nhập 10-11 chữ số.");
+            request.getRequestDispatcher("jsp/register.jsp").forward(request, response);
+            return;
+        }
 
         UserDAO userDAO = new UserDAO();
 
@@ -48,4 +56,5 @@ public class Register extends HttpServlet {
             request.getRequestDispatcher("jsp/register.jsp").forward(request, response);
         }
     }
+
 }

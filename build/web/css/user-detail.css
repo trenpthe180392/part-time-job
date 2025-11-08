@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Container tổng */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card chi tiết user */
+.user-card {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Avatar */
+.avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #007bff;
+}
+
+/* Thông tin user */
+.user-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.user-info p {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.user-info p strong {
+    display: inline-block;
+    width: 140px;
+    color: #007bff;
+}
+
+/* Button sửa */
+.edit-user {
+    margin-top: 20px;
+}
+
+.edit-button {
+    padding: 10px 25px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive mobile */
+@media (max-width: 600px) {
+    .user-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .user-info p strong {
+        display: block;
+        width: auto;
+        margin-bottom: 5px;
+    }
+}

@@ -95,4 +95,34 @@ public class JobDAO extends DBContext {
         return list;
     }
 
+    public boolean insertJob(Job job) {
+        String sql = "INSERT INTO [job] (title, description, requirements, location, job_categoryid) "
+                + "VALUES (?, ?, ?, ?, ?)";
+
+        PreparedStatement ps = null;
+        try {
+            ps = connection.prepareStatement(sql);
+            ps.setString(1, job.getTitle());
+            ps.setString(2, job.getDescription());
+            ps.setString(3, job.getRequirements());
+            ps.setString(4, job.getLocation());
+            ps.setInt(5, job.getJobCategory().getId());
+
+            int result = ps.executeUpdate();
+            return result > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
 }

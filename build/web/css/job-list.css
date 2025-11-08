@@ -1,0 +1,104 @@
+/* admin.css */
+*{
+    margin:0;
+    padding: 0;
+}
+/* Container chính */
+.container {
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+/* Tiêu đề */
+.container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Button tạo Job mới */
+.container a button {
+    padding: 8px 16px;
+    margin-bottom: 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.container a button:hover {
+    background-color: #0056b3;
+}
+
+/* Bảng Job */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #f0f0f0;
+}
+
+thead th {
+    padding: 12px;
+    color: #333;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Hover trên hàng */
+tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Hành động */
+tbody td a {
+    color: #007bff;
+    text-decoration: none;
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+tbody td a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    thead tr {
+        display: none;
+    }
+    tbody tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+    }
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+        border: none;
+    }
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+}

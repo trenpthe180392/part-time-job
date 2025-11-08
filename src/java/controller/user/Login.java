@@ -37,7 +37,7 @@ public class Login extends HttpServlet {
             int role = user.getRoleId();
             switch (role) {
                 case 1: // Admin
-                    response.sendRedirect(request.getContextPath() + "/admin/dashboard");
+                    response.sendRedirect(request.getContextPath() + "/admin/users");
                     break;
                 case 2: // Employee (người đăng tin)
                     response.sendRedirect(request.getContextPath() + "/employee/home");
