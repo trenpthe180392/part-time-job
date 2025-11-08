@@ -15,6 +15,15 @@ public class Application {
     private String userName;
     private String userEmail;
     private String jobTitle;
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public Application() {
     }
@@ -32,7 +41,6 @@ public class Application {
     }
 
     // Getters và Setters
-
     public String getUserName() {
         return userName;
     }
@@ -56,8 +64,7 @@ public class Application {
     public void setJobTitle(String jobTitle) {
         this.jobTitle = jobTitle;
     }
-    
-    
+
     public int getId() {
         return id;
     }

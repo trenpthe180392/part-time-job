@@ -1,0 +1,101 @@
+/* post-detail.css */
+
+/* Container chung */
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+/* Tiêu đề */
+.container h2, .container h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Chi tiết bài đăng */
+.post-detail {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    background-color: #fff;
+}
+
+/* Thumbnail */
+.post-detail .thumbnail {
+    display: block;
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+/* Trạng thái */
+.status-active {
+    color: #fff;
+    background-color: #28a745;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.status-inactive {
+    color: #fff;
+    background-color: #dc3545;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Bảng ứng tuyển */
+.applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+.applications-table th,
+.applications-table td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.applications-table th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.applications-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.applications-table tr:hover {
+    background-color: #e9ecef;
+}
+
+/* Link CV */
+.applications-table a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.applications-table a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .post-detail .thumbnail {
+        max-width: 100%;
+    }
+
+    .applications-table, .applications-table th, .applications-table td {
+        font-size: 14px;
+    }
+}

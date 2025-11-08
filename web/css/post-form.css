@@ -1,0 +1,48 @@
+.post-form-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.post-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.post-form-container label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.post-form-container input,
+.post-form-container textarea,
+.post-form-container select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.post-form-container button {
+    display: block;
+    width: 150px;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.post-form-container button:hover {
+    background-color: #45a049;
+}

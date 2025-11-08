@@ -70,4 +70,29 @@ public class JobDAO extends DBContext {
         return null;
     }
 
+    public List<Job> getAllJobs() {
+        List<Job> list = new ArrayList<>();
+        String sql = "SELECT j.*, c.id AS category_id, c.name AS category_name "
+                + "FROM job j LEFT JOIN job_category c ON j.job_categoryid = c.id";
+        try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                JobCategory cat = new JobCategory();
+                cat.setId(rs.getInt("category_id"));
+                cat.setName(rs.getString("category_name"));
+
+                Job job = new Job();
+                job.setId(rs.getInt("id"));
+                job.setTitle(rs.getString("title"));
+                job.setLocation(rs.getString("location"));
+                job.setSalary(rs.getDouble("salary"));
+                job.setJobCategory(cat);
+
+                list.add(job);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
 }

@@ -1,0 +1,154 @@
+/* ---------------------- */
+/*   RESET & BODY STYLE   */
+/* ---------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f3f6fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ---------------------- */
+/*   CONTAINER & TITLE    */
+/* ---------------------- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 30px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #0078d4;
+    margin-bottom: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ---------------------- */
+/*        TABLE           */
+/* ---------------------- */
+.posts-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.posts-table thead {
+    background-color: #0078d4;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.posts-table th,
+.posts-table td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.posts-table tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e6e6e6;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.posts-table tbody tr:hover {
+    background-color: #f5faff;
+    transform: scale(1.01);
+}
+
+/* ---------------------- */
+/*      THUMBNAIL         */
+/* ---------------------- */
+.thumbnail-img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------------------- */
+/*       STATUS TAGS      */
+/* ---------------------- */
+.status-active {
+    color: #0b8f1f;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #d9534f;
+    font-weight: 600;
+}
+
+/* ---------------------- */
+/*     EMPTY MESSAGE      */
+/* ---------------------- */
+.no-posts {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+    margin-top: 40px;
+}
+
+/* ---------------------- */
+/*      RESPONSIVE        */
+/* ---------------------- */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .posts-table,
+    .posts-table thead,
+    .posts-table tbody,
+    .posts-table th,
+    .posts-table td,
+    .posts-table tr {
+        display: block;
+    }
+
+    .posts-table thead {
+        display: none;
+    }
+
+    .posts-table tr {
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+    }
+
+    .posts-table td {
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .posts-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+    }
+
+    .thumbnail-img {
+        width: 100%;
+        height: auto;
+    }
+}

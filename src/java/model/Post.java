@@ -3,6 +3,7 @@ package model;
 import java.sql.Date;
 
 public class Post {
+
     private int id;
     private String thumbnail;
     private String description;
@@ -16,7 +17,7 @@ public class Post {
     }
 
     public Post(int id, String thumbnail, String description, String status, Date updateDate,
-                User user, Job job, JobCategory category) {
+            User user, Job job, JobCategory category) {
         this.id = id;
         this.thumbnail = thumbnail;
         this.description = description;
@@ -28,7 +29,7 @@ public class Post {
     }
 
     public Post(String thumbnail, String description, String status, Date updateDate,
-                User user, Job job, JobCategory category) {
+            User user, Job job, JobCategory category) {
         this.thumbnail = thumbnail;
         this.description = description;
         this.status = status;
@@ -103,17 +104,21 @@ public class Post {
         this.category = category;
     }
 
+    public boolean isActive() {
+        return "Published".equals(this.status); // "Published" = bài viết đang hoạt động
+    }
+
     @Override
     public String toString() {
-        return "Post{" +
-                "id=" + id +
-                ", thumbnail='" + thumbnail + '\'' +
-                ", description='" + description + '\'' +
-                ", status='" + status + '\'' +
-                ", updateDate=" + updateDate +
-                ", user=" + (user != null ? user.getFullName() : "null") +
-                ", job=" + (job != null ? job.getTitle() : "null") +
-                ", category=" + (category != null ? category.getName() : "null") +
-                '}';
+        return "Post{"
+                + "id=" + id
+                + ", thumbnail='" + thumbnail + '\''
+                + ", description='" + description + '\''
+                + ", status='" + status + '\''
+                + ", updateDate=" + updateDate
+                + ", user=" + (user != null ? user.getFullName() : "null")
+                + ", job=" + (job != null ? job.getTitle() : "null")
+                + ", category=" + (category != null ? category.getName() : "null")
+                + '}';
     }
 }

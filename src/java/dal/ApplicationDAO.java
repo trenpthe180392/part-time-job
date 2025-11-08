@@ -5,6 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import model.User;
 
 public class ApplicationDAO extends DBContext {
 
@@ -102,9 +103,10 @@ public class ApplicationDAO extends DBContext {
     public List<Application> getApplicationsByPost(int postId) {
         List<Application> list = new ArrayList<>();
         String sql = """
-            SELECT id, applied_date, status, cv_file, message, interview_date, postid, userid
-            FROM application
-            WHERE postid = ?
+            SELECT a.*, u.fullName, u.email, u.mobile
+            FROM application a
+            JOIN [user] u ON a.userid = u.id
+            WHERE a.postid = ?
         """;
 
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
@@ -122,6 +124,15 @@ public class ApplicationDAO extends DBContext {
                 a.setInterviewDate(rs.getDate("interview_date"));
                 a.setPostId(rs.getInt("postid"));
                 a.setUserId(rs.getInt("userid"));
+
+                // tạo User
+                User u = new User();
+                u.setId(rs.getInt("userid"));
+                u.setFullName(rs.getString("fullName")); // cần join bảng user trong query
+                u.setEmail(rs.getString("email"));
+                u.setMobile(rs.getString("mobile"));
+                a.setUser(u);
+
                 list.add(a);
             }
 

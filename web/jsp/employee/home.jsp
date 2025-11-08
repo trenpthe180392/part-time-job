@@ -2,126 +2,84 @@
 <%@ page import="java.util.List" %>
 <%@ page import="model.Post" %>
 
-<html>
-<head>
-    <title>Employee Home</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            margin: 0;
-            padding: 20px;
-        }
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <%@ include file="../../include/header.jsp" %>
+        <title>Employee Home</title>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/employee-home.css">
+    </head>
+    <body>
+        <div class="container">
+            <h2>Danh sách bài đã đăng</h2>
 
-        h2 {
-            text-align: center;
-            color: #333;
-        }
+            <!-- Link tạo bài mới -->
+            <div style="margin-bottom: 20px;">
+                <a href="<%= request.getContextPath() %>/employee/post-manage" class="create-post-btn">
+                    Tạo bài đăng mới
+                </a>
+            </div>
 
-        .posts-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .posts-table th, .posts-table td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .posts-table th {
-            background-color: #007BFF;
-            color: white;
-            text-transform: uppercase;
-            font-size: 14px;
-        }
-
-        .posts-table tr:hover {
-            background-color: #f1f1f1;
-        }
-
-        .thumbnail-img {
-            width: 100px;
-            height: auto;
-            border-radius: 5px;
-        }
-
-        .no-posts {
-            text-align: center;
-            color: #666;
-            margin-top: 50px;
-            font-size: 18px;
-        }
-
-        @media (max-width: 768px) {
-            .posts-table, .posts-table th, .posts-table td {
-                display: block;
-            }
-            .posts-table th {
-                display: none;
-            }
-            .posts-table td {
-                padding: 10px;
-                border: none;
-                border-bottom: 1px solid #ddd;
-                position: relative;
-                padding-left: 50%;
-            }
-            .posts-table td::before {
-                content: attr(data-label);
-                position: absolute;
-                left: 15px;
-                font-weight: bold;
-            }
-        }
-    </style>
-</head>
-<body>
-<h2>Danh sách bài đã đăng</h2>
-
-<%
-    List<Post> posts = (List<Post>) request.getAttribute("posts");
-    if (posts == null || posts.isEmpty()) {
-%>
-    <p class="no-posts">Chưa có bài đăng nào.</p>
-<%
-    } else {
-%>
-    <table class="posts-table">
-        <tr>
-            <th>ID</th>
-            <th>Thumbnail</th>
-            <th>Mô tả</th>
-            <th>Job</th>
-            <th>Category</th>
-            <th>Update Date</th>
-            <th>Status</th>
-        </tr>
-<%
-        for (Post post : posts) {
-%>
-        <tr>
-            <td data-label="ID"><%= post.getId() %></td>
-            <td data-label="Thumbnail">
-                <img src="<%= post.getThumbnail() %>" class="thumbnail-img">
-            </td>
-            <td data-label="Mô tả"><%= post.getDescription() %></td>
-            <td data-label="Job"><%= post.getJob().getTitle() %></td>
-            <td data-label="Category">
-                <%= post.getCategory() != null ? post.getCategory().getName() : "Chưa có" %>
-            </td>
-            <td data-label="Update Date"><%= post.getUpdateDate() %></td>
-            <td data-label="Status"><%= post.getStatus() %></td>
-        </tr>
-<%
-        }
-%>
-    </table>
-<%
-    }
-%>
-</body>
+            <%
+                List<Post> posts = (List<Post>) request.getAttribute("posts");
+                if (posts == null || posts.isEmpty()) {
+            %>
+            <p class="no-posts">Chưa có bài đăng nào.</p>
+            <%
+                } else {
+            %>
+            <table class="posts-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Thumbnail</th>
+                        <th>Mô tả</th>
+                        <th>Job</th>
+                        <th>Category</th>
+                        <th>Ngày cập nhật</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                        for (Post post : posts) {
+                    %>
+                    <tr>
+                        <td>
+                            <a href="<%= request.getContextPath() %>/employee/post-detail?id=<%= post.getId() %>">
+                                <%= post.getId() %>
+                            </a>
+                        </td>
+                        <td>
+                            <a href="<%= request.getContextPath() %>/employee/post-detail?id=<%= post.getId() %>">
+                                <img src="<%= request.getContextPath() + "/" + post.getThumbnail() %>" class="thumbnail-img" alt="thumbnail">
+                            </a>
+                        </td>
+                        <td><%= post.getDescription() %></td>
+                        <td><%= post.getJob().getTitle() %></td>
+                        <td><%= post.getCategory() != null ? post.getCategory().getName() : "Chưa có" %></td>
+                        <td><%= post.getUpdateDate() %></td>
+                        <td>
+                            <form action="<%= request.getContextPath() %>/employee/home" method="post">
+                                <input type="hidden" name="postId" value="<%= post.getId() %>">
+                                <select name="newStatus">
+                                    <option value="Open" <%= "Open".equals(post.getStatus()) ? "selected" : "" %>>Open</option>
+                                    <option value="Closed" <%= "Closed".equals(post.getStatus()) ? "selected" : "" %>>Closed</option>
+                                </select>
+                                <button type="submit">Cập nhật</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <%
+                        }
+                    %>
+                </tbody>
+            </table>
+            <%
+                }
+            %>
+        </div>
+        <%@ include file="../../include/footer.jsp" %>
+    </body>
 </html>

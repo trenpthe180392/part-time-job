@@ -8,6 +8,7 @@ import java.util.List;
 import model.Job;
 import model.JobCategory;
 import model.Post;
+import model.User;
 
 public class PostDAO extends DBContext {
 
@@ -18,20 +19,22 @@ public class PostDAO extends DBContext {
         List<Post> list = new ArrayList<>();
 
         String sql = """
-            SELECT p.id AS post_id,
-                   p.thumbnail AS post_thumbnail,
-                   p.description AS post_description,
-                   j.id AS job_id,
-                   j.title AS job_title,
-                   j.location AS job_location,
-                   j.salary AS job_salary,
-                   c.id AS category_id,
-                   c.name AS category_name
-            FROM post p
-            JOIN job j ON p.jobid = j.id
-            JOIN job_category c ON p.job_category_id = c.id
-            ORDER BY p.id DESC
-        """;
+        SELECT p.id AS post_id,
+               p.thumbnail AS post_thumbnail,
+               p.description AS post_description,
+               p.status AS post_status,
+               j.id AS job_id,
+               j.title AS job_title,
+               j.location AS job_location,
+               j.salary AS job_salary,
+               c.id AS category_id,
+               c.name AS category_name
+        FROM post p
+        JOIN job j ON p.jobid = j.id
+        JOIN job_category c ON p.job_category_id = c.id
+        WHERE p.status = 'Open'
+        ORDER BY p.id DESC
+    """;
 
         try (PreparedStatement ps = connection.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
@@ -64,6 +67,63 @@ public class PostDAO extends DBContext {
         }
 
         return list;
+    }
+
+    public void changePostStatus(int postId, String newStatus) {
+        String sql = "UPDATE post SET status = ? WHERE id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, newStatus);
+            ps.setInt(2, postId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public boolean createPost(Post post) {
+        String sql = "INSERT INTO post (thumbnail, description, status, updateDate, userid, jobid, job_category_id) "
+        + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, post.getThumbnail());
+            ps.setString(2, post.getDescription());
+            ps.setString(3, post.getStatus());
+
+            // Chuyển java.sql.Date -> setDate
+            ps.setDate(4, post.getUpdateDate());
+
+            ps.setInt(5, post.getUser().getId());
+            ps.setInt(6, post.getJob().getId());
+            ps.setInt(7, post.getCategory().getId());
+
+            int rows = ps.executeUpdate();
+            return rows > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean updatePost(Post post) {
+        String sql = "UPDATE post SET thumbnail = ?, description = ?, status = ?, updateDate = ?, "
+        + "jobid = ?, job_category_id = ? WHERE id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, post.getThumbnail());
+            ps.setString(2, post.getDescription());
+            ps.setString(3, post.getStatus());
+
+            // Chuyển java.sql.Date -> setDate
+            ps.setDate(4, post.getUpdateDate());
+
+            ps.setInt(5, post.getJob().getId());
+            ps.setInt(6, post.getCategory().getId());
+            ps.setInt(7, post.getId());
+
+            int rows = ps.executeUpdate();
+            return rows > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     // -------------------------
@@ -233,5 +293,48 @@ public class PostDAO extends DBContext {
             e.printStackTrace();
         }
         return list;
+    }
+
+    public Post getPostById(int id) {
+        String sql = """
+            SELECT p.*, j.title as jobTitle, c.name as categoryName, u.fullName as authorName
+            FROM post p
+            JOIN job j ON p.jobid = j.id
+            LEFT JOIN job_category c ON p.job_category_id = c.id
+            JOIN [user] u ON p.userid = u.id
+            WHERE p.id = ?
+        """;
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                Post p = new Post();
+                p.setId(rs.getInt("id"));
+                p.setThumbnail(rs.getString("thumbnail"));
+                p.setDescription(rs.getString("description"));
+                p.setStatus(rs.getString("status"));
+                p.setUpdateDate(rs.getDate("updateDate"));
+
+                Job job = new Job();
+                job.setId(rs.getInt("jobid"));
+                job.setTitle(rs.getString("jobTitle"));
+                p.setJob(job);
+
+                JobCategory cat = new JobCategory();
+                cat.setId(rs.getInt("job_category_id"));
+                cat.setName(rs.getString("categoryName"));
+                p.setCategory(cat);
+
+                User u = new User();
+                u.setFullName(rs.getString("authorName"));
+                p.setUser(u);
+
+                return p;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

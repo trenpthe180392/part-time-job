@@ -1,13 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-<!-- Link CSS -->
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
 <!-- Font Awesome icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <div class="header">
-    <!-- Logo -->
     <div class="logo" onclick="window.location.href = '${pageContext.request.contextPath}/home'">
         Part-time Job
     </div>
@@ -20,10 +18,7 @@
         </form>
     </div>
 
-    <!-- Menu bên phải -->
     <div class="nav-right">
-        <a href="#"><i class="fa-solid fa-briefcase"></i> Employee</a>
-
         <!-- Nếu chưa đăng nhập -->
         <c:if test="${empty account}">
             <a href="${pageContext.request.contextPath}/jsp/login.jsp">
@@ -31,14 +26,30 @@
             </a>
         </c:if>
 
-        <!-- Nếu đã đăng nhập -->
         <c:if test="${not empty account}">
             <span>Xin chào, ${account.fullName}</span>
 
-            <!-- Link đến trang xem đơn ứng tuyển -->
-            <a href="${pageContext.request.contextPath}/MyApplication">
-                <i class="fa-solid fa-file-lines"></i> My Applications
-            </a>
+            <c:choose>
+                <c:when test="${account.roleId == 1}">
+                    <span class="role">(Admin)</span>
+                </c:when>
+                <c:when test="${account.roleId == 2}">
+                    <span class="role">(Employee)</span>
+                </c:when>
+                <c:when test="${account.roleId == 3}">
+                    <span class="role">(Applicant)</span>
+                </c:when>
+                <c:otherwise>
+                    <span class="role">(Unknown)</span>
+                </c:otherwise>
+            </c:choose>
+
+            <c:if test="${account.roleId != 2}">
+                <a href="${pageContext.request.contextPath}/MyApplication">
+                    <i class="fa-solid fa-file-lines"></i> My Applications
+                </a>
+            </c:if>
+
             <a href="${pageContext.request.contextPath}/Logout">
                 <i class="fa-solid fa-right-from-bracket"></i> Logout
             </a>
