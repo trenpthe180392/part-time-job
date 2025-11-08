@@ -27,36 +27,50 @@ public class JobCreateServlet extends HttpServlet {
         request.getRequestDispatcher("/jsp/admin/job-create.jsp").forward(request, response);
     }
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        request.setCharacterEncoding("UTF-8");
+@Override
+protected void doPost(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
 
-        String title = request.getParameter("title");
-        String description = request.getParameter("description");
-        String requirements = request.getParameter("requirements");
-        String location = request.getParameter("location");
-        int categoryId = Integer.parseInt(request.getParameter("job_categoryid"));
+    request.setCharacterEncoding("UTF-8");
 
-        // Tạo đối tượng Job
-        Job job = new Job();
-        job.setTitle(title);
-        job.setDescription(description);
-        job.setRequirements(requirements);
-        job.setLocation(location);
+    String title = request.getParameter("title");
+    String description = request.getParameter("description");
+    String requirements = request.getParameter("requirements");
+    String location = request.getParameter("location");
+    int salary = Integer.parseInt(request.getParameter("salary"));
+    String workingHours = request.getParameter("workingHours");
+    int categoryId = Integer.parseInt(request.getParameter("job_categoryid"));
 
-        JobCategory category = new JobCategory();
-        category.setId(categoryId);
-        job.setJobCategory(category);
+    Job job = new Job();
+    job.setTitle(title);
+    job.setDescription(description);
+    job.setRequirements(requirements);
+    job.setLocation(location);
+    job.setSalary(salary);
 
-        JobDAO jobDAO = new JobDAO();
-        boolean success = jobDAO.insertJob(job);
-
-        if (success) {
-            response.sendRedirect(request.getContextPath() + "/admin/jobs");
-        } else {
-            request.setAttribute("error", "Tạo Job thất bại!");
-            doGet(request, response);
-        }
+if (workingHours != null) {
+    if (workingHours.matches("\\d{1,2}")) {
+        workingHours = String.format("%02d:00:00", Integer.parseInt(workingHours));
+    } else if (workingHours.matches("\\d{1,2}:\\d{2}")) {
+        workingHours = workingHours + ":00";
     }
+}
+job.setWorkingHours(workingHours);
+
+
+    JobCategory cat = new JobCategory();
+    cat.setId(categoryId);
+    job.setJobCategory(cat);
+
+    JobDAO jobDAO = new JobDAO();
+    boolean success = jobDAO.insertJob(job);
+
+    if (success) {
+        response.sendRedirect(request.getContextPath() + "/admin/jobs");
+    } else {
+        request.setAttribute("error", "Tạo Job thất bại!");
+        doGet(request, response);
+    }
+}
+
 }

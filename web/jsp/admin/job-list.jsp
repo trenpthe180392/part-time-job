@@ -22,10 +22,10 @@
     <table border="1" cellspacing="0" cellpadding="8">
         <thead>
             <tr>
-                <th>ID</th>
                 <th>Tiêu đề</th>
                 <th>Danh mục</th>
                 <th>Địa điểm</th>
+                <th>Working Hour</th>   <!-- thêm -->
                 <th>Ngày tạo</th>
                 <th>Hành động</th>
             </tr>
@@ -33,10 +33,14 @@
         <tbody>
             <c:forEach var="job" items="${jobs}">
                 <tr>
-                    <td>${job.id}</td>
+                    <!-- BỎ ID -->
                     <td>${job.title}</td>
                     <td>${job.jobCategory.name}</td>
                     <td>${job.location}</td>
+
+                    <!-- THÊM WORKING HOUR -->
+                    <td>${job.workingHours}</td>
+
                     <td>${job.createdAt}</td>
                     <td>
                         <a href="${pageContext.request.contextPath}/admin/job-edit?id=${job.id}">Sửa</a> |
@@ -48,6 +52,7 @@
         </tbody>
     </table>
 </div>
+
 <%@ include file="../../include/footer.jsp" %>
 </body>
 </html>
