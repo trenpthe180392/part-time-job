@@ -1,34 +1,36 @@
 package controller;
 
-import dal.JobDAO;
+import dal.PostDAO;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.IOException;
-import model.Job;
+import model.Post;
 
 @WebServlet("/JobDetail")
 public class JobDetail extends HttpServlet {
-    private JobDAO jobDAO = new JobDAO();
+
+    private PostDAO postDAO = new PostDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String jobIdStr = request.getParameter("jobId");
-        if (jobIdStr != null) {
-            try {
-                int jobId = Integer.parseInt(jobIdStr);
-                Job job = jobDAO.getJobById(jobId);
 
-                if (job != null) {
-                    request.setAttribute("job", job);
+        String postIdStr = request.getParameter("postId");
+        if (postIdStr != null && !postIdStr.isEmpty()) {
+            try {
+                int postId = Integer.parseInt(postIdStr);
+                Post post = postDAO.getPostById(postId);
+
+                if (post != null) {
+                    request.setAttribute("post", post);
                     request.getRequestDispatcher("/jsp/job-detail.jsp").forward(request, response);
                 } else {
-                    response.sendRedirect(request.getContextPath() + "/home?error=JobNotFound");
+                    response.sendRedirect(request.getContextPath() + "/home?error=PostNotFound");
                 }
 
             } catch (NumberFormatException e) {
-                response.sendRedirect(request.getContextPath() + "/home?error=InvalidJobId");
+                response.sendRedirect(request.getContextPath() + "/home?error=InvalidPostId");
             }
         } else {
             response.sendRedirect(request.getContextPath() + "/home");

@@ -297,10 +297,14 @@ public class PostDAO extends DBContext {
 
     public Post getPostById(int id) {
         String sql = """
-            SELECT p.*, j.title as jobTitle, c.name as categoryName, u.fullName as authorName
+            SELECT p.id as postId, p.thumbnail, p.description as postDescription, p.status, p.updateDate,
+                   j.id as jobId, j.title as jobTitle, j.description as jobDescription, j.requirements, j.salary, 
+                   j.location, j.working_hours, j.created_at, j.updated_at, 
+                   c.id as categoryId, c.name as categoryName, c.description as categoryDescription,
+                   u.id as userId, u.fullName as authorName
             FROM post p
             JOIN job j ON p.jobid = j.id
-            LEFT JOIN job_category c ON p.job_category_id = c.id
+            LEFT JOIN job_category c ON j.job_categoryid = c.id
             JOIN [user] u ON p.userid = u.id
             WHERE p.id = ?
         """;
@@ -308,33 +312,50 @@ public class PostDAO extends DBContext {
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
+
             if (rs.next()) {
-                Post p = new Post();
-                p.setId(rs.getInt("id"));
-                p.setThumbnail(rs.getString("thumbnail"));
-                p.setDescription(rs.getString("description"));
-                p.setStatus(rs.getString("status"));
-                p.setUpdateDate(rs.getDate("updateDate"));
-
+                // Tạo Job
                 Job job = new Job();
-                job.setId(rs.getInt("jobid"));
+                job.setId(rs.getInt("jobId"));
                 job.setTitle(rs.getString("jobTitle"));
-                p.setJob(job);
+                job.setDescription(rs.getString("jobDescription"));
+                job.setRequirements(rs.getString("requirements"));
+                job.setSalary(rs.getDouble("salary"));
+                job.setLocation(rs.getString("location"));
+                job.setWorkingHours(rs.getString("working_hours"));
+                job.setCreatedAt(rs.getDate("created_at"));
+                job.setUpdatedAt(rs.getDate("updated_at"));
 
-                JobCategory cat = new JobCategory();
-                cat.setId(rs.getInt("job_category_id"));
-                cat.setName(rs.getString("categoryName"));
-                p.setCategory(cat);
+                // Tạo JobCategory
+                JobCategory category = new JobCategory();
+                category.setId(rs.getInt("categoryId"));
+                category.setName(rs.getString("categoryName"));
+                category.setDescription(rs.getString("categoryDescription"));
+                job.setJobCategory(category); // gắn vào Job
 
-                User u = new User();
-                u.setFullName(rs.getString("authorName"));
-                p.setUser(u);
+                // Tạo User
+                User user = new User();
+                user.setId(rs.getInt("userId"));
+                user.setFullName(rs.getString("authorName"));
 
-                return p;
+                // Tạo Post
+                Post post = new Post();
+                post.setId(rs.getInt("postId"));
+                post.setThumbnail(rs.getString("thumbnail"));
+                post.setDescription(rs.getString("postDescription"));
+                post.setStatus(rs.getString("status"));
+                post.setUpdateDate(rs.getDate("updateDate"));
+                post.setUser(user);
+                post.setJob(job);
+                post.setCategory(category); // nếu cần lưu riêng category trong post
+
+                return post;
             }
-        } catch (Exception e) {
+
+        } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return null;
     }
 }

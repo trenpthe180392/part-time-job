@@ -19,7 +19,7 @@
             </c:if>
 
             <form action="${pageContext.request.contextPath}/apply" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="postid" value="${param.id}">
+                <input type="hidden" name="postid" value="${postId}">
 
                 <div class="form-group">
                     <label for="cv_file">Tải CV của bạn (PDF/DOC):</label>

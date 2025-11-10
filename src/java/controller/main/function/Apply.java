@@ -34,9 +34,26 @@ public class Apply extends HttpServlet {
             return;
         }
 
-        // Nếu đã đăng nhập → chuyển tới trang apply.jsp để nhập thông tin
-        String jobId = request.getParameter("id");
-        request.setAttribute("jobId", jobId);
+        // Lấy postId từ request
+        String postIdStr = request.getParameter("postId");
+        if (postIdStr == null || postIdStr.isEmpty()) {
+            // nếu không có postId hoặc rỗng → redirect hoặc báo lỗi
+            response.sendRedirect(request.getContextPath() + "/home?error=InvalidPostId");
+            return;
+        }
+
+        int postId;
+        try {
+            postId = Integer.parseInt(postIdStr);
+        } catch (NumberFormatException e) {
+            response.sendRedirect(request.getContextPath() + "/home?error=InvalidPostId");
+            return;
+        }
+
+        // Đặt postId vào request để form trong JSP dùng
+        request.setAttribute("postId", postId);
+
+        // Forward tới trang apply.jsp
         request.getRequestDispatcher("/jsp/apply.jsp").forward(request, response);
     }
 
@@ -52,7 +69,17 @@ public class Apply extends HttpServlet {
             return;
         }
 
-        int postId = Integer.parseInt(request.getParameter("postid"));
+        // Lấy postId từ form
+        String postIdStr = request.getParameter("postid");
+        int postId;
+        try {
+            postId = Integer.parseInt(postIdStr);
+        } catch (NumberFormatException e) {
+            request.setAttribute("error", "ID bài đăng không hợp lệ.");
+            request.getRequestDispatcher("jsp/apply.jsp").forward(request, response);
+            return;
+        }
+
         int userId = user.getId();
         String message = request.getParameter("message");
         String interviewDateStr = request.getParameter("interview_date");
@@ -61,7 +88,7 @@ public class Apply extends HttpServlet {
 
         ApplicationDAO dao = new ApplicationDAO();
 
-        // Kiểm tra user đã apply chưa
+        // Kiểm tra user đã apply chưa cho bài đăng này
         if (dao.hasUserApplied(userId)) {
             request.setAttribute("error", "Bạn đã ứng tuyển rồi, không thể nộp thêm đơn.");
             request.getRequestDispatcher("jsp/apply.jsp").forward(request, response);
@@ -96,6 +123,8 @@ public class Apply extends HttpServlet {
             request.setAttribute("error", "Có lỗi xảy ra khi ứng tuyển. Vui lòng thử lại sau!");
         }
 
+        request.setAttribute("postId", postId); // để form giữ lại postId
         request.getRequestDispatcher("jsp/apply.jsp").forward(request, response);
     }
+
 }

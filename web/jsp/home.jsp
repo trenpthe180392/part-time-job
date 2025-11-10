@@ -42,7 +42,7 @@
 <div class="post-section">
     <div class="post-list">
         <c:forEach var="p" items="${posts}">
-            <a href="${pageContext.request.contextPath}/JobDetail?jobId=${p.job.id}" class="job-card-link">
+            <a href="${pageContext.request.contextPath}/JobDetail?postId=${p.id}" class="job-card-link">
                 <div class="job-card">
                     <img src="${p.thumbnail}" alt="thumbnail" width="80" height="80">
                     <div class="job-info">
