@@ -30,6 +30,12 @@ public class Login extends HttpServlet {
         User user = userDAO.login(email, password);
 
         if (user != null) {
+            if (user.getStatus() == 0) { // Nếu tài khoản bị block
+                request.setAttribute("error", "Tài khoản của bạn đang bị khóa!");
+                request.getRequestDispatcher("jsp/login.jsp").forward(request, response);
+                return;
+            }
+
             HttpSession session = request.getSession();
             session.setAttribute("account", user);
 
@@ -46,7 +52,6 @@ public class Login extends HttpServlet {
                     response.sendRedirect(request.getContextPath() + "/home");
                     break;
                 default:
-                    // Nếu role không xác định
                     response.sendRedirect(request.getContextPath() + "/home");
                     break;
             }

@@ -12,7 +12,7 @@ public class UserDAO extends DBContext {
 
     // LOGIN
     public User login(String email, String password) {
-        String sql = "SELECT * FROM [user] WHERE email = ? AND password = ?";
+        String sql = "SELECT * FROM [user] WHERE email = ? AND password = ? AND status = 1";
         try {
             Connection conn = connection;
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -21,18 +21,7 @@ public class UserDAO extends DBContext {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                User u = new User();
-                u.setId(rs.getInt("id"));
-                u.setFullName(rs.getString("fullName"));
-                u.setGender(rs.getString("gender"));
-                u.setEmail(rs.getString("email"));
-                u.setMobile(rs.getString("mobile"));
-                u.setPassword(rs.getString("password"));
-                u.setAvatar(rs.getString("avatar"));
-                u.setCreatedAt(rs.getTime("createdAt"));
-                u.setRoleId(rs.getInt("roleid"));
-                u.setJobId(rs.getInt("jobid"));
-                return u;
+                return mapResultSetToUser(rs);
             }
 
         } catch (SQLException e) {
@@ -41,9 +30,10 @@ public class UserDAO extends DBContext {
         return null;
     }
 
+    // REGISTER
     public boolean register(User user) {
-        String sql = "INSERT INTO Users (fullName, gender, email, mobile, password, avatar, roleId) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO [user] (fullName, gender, email, mobile, password, avatar, roleId, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setString(1, user.getFullName());
@@ -53,9 +43,23 @@ public class UserDAO extends DBContext {
             ps.setString(5, user.getPassword());
             ps.setString(6, user.getAvatar());
             ps.setInt(7, user.getRoleId());
+            ps.setInt(8, user.getStatus());
             int result = ps.executeUpdate();
             return result > 0;
         } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean updateUserStatus(User user) {
+        String sql = "UPDATE [user] SET status = ? WHERE id = ?";
+        try {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setInt(1, user.getStatus());
+            ps.setInt(2, user.getId());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
@@ -68,16 +72,7 @@ public class UserDAO extends DBContext {
             st.setString(1, email);
             ResultSet rs = st.executeQuery();
             if (rs.next()) {
-                User user = new User(); // constructor mặc định
-                user.setId(rs.getInt("id"));
-                user.setFullName(rs.getString("fullName"));
-                user.setGender(rs.getString("gender"));
-                user.setEmail(rs.getString("email"));
-                user.setMobile(rs.getString("mobile"));
-                user.setPassword(rs.getString("password"));
-                user.setAvatar(rs.getString("avatar"));
-                user.setRoleId(rs.getInt("roleid"));
-                return user;
+                return mapResultSetToUser(rs);
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -86,8 +81,8 @@ public class UserDAO extends DBContext {
     }
 
     public boolean insertUser(User user) {
-        String sql = "INSERT INTO [user] (fullName, gender, email, mobile, password, avatar, roleid) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO [user] (fullName, gender, email, mobile, password, avatar, roleid, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement st = connection.prepareStatement(sql);
             st.setString(1, user.getFullName());
@@ -97,6 +92,7 @@ public class UserDAO extends DBContext {
             st.setString(5, user.getPassword());
             st.setString(6, user.getAvatar());
             st.setInt(7, user.getRoleId());
+            st.setInt(8, user.getStatus());
             st.executeUpdate();
             return true;
         } catch (Exception e) {
@@ -120,7 +116,7 @@ public class UserDAO extends DBContext {
         return users;
     }
 
-    // Hàm tiện ích map ResultSet -> User
+    // MAP ResultSet -> User
     private User mapResultSetToUser(ResultSet rs) throws SQLException {
         User u = new User();
         u.setId(rs.getInt("id"));
@@ -133,6 +129,7 @@ public class UserDAO extends DBContext {
         u.setCreatedAt(rs.getTime("createdAt"));
         u.setRoleId(rs.getInt("roleId"));
         u.setJobId(rs.getInt("jobId"));
+        u.setStatus(rs.getInt("status")); // thêm status
         return u;
     }
 
@@ -149,36 +146,19 @@ public class UserDAO extends DBContext {
     }
 
     public User getUserById(int id) {
-        // SQL: bảng [user] trong database
         String sql = "SELECT * FROM [user] WHERE id = ?";
-
-        // Try-with-resources để tự động đóng PreparedStatement và ResultSet
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, id);
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    User user = new User();
-                    user.setId(rs.getInt("id"));
-                    user.setFullName(rs.getString("fullName"));
-                    user.setGender(rs.getString("gender"));
-                    user.setEmail(rs.getString("email"));
-                    user.setMobile(rs.getString("mobile"));
-                    user.setPassword(rs.getString("password")); // chỉ lưu, không hiển thị ra JSP
-                    user.setAvatar(rs.getString("avatar"));
-                    user.setCreatedAt(rs.getTime("createdAt")); // có thể đổi sang Timestamp nếu cần
-                    user.setRoleId(rs.getInt("roleid"));
-                    user.setJobId(rs.getInt("jobid"));
-                    return user;
+                    return mapResultSetToUser(rs);
                 }
             }
         } catch (SQLException e) {
             System.err.println("Error in getUserById: " + e.getMessage());
             e.printStackTrace();
         }
-
-        // Nếu không tìm thấy user hoặc có lỗi
         return null;
     }
-
 }

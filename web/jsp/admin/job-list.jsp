@@ -43,9 +43,7 @@
 
                     <td>${job.createdAt}</td>
                     <td>
-                        <a href="${pageContext.request.contextPath}/admin/job-edit?id=${job.id}">Sửa</a> |
-                        <a href="${pageContext.request.contextPath}/admin/job-delete?id=${job.id}" 
-                           onclick="return confirm('Bạn có chắc muốn xóa Job này?');">Xóa</a>
+                        <a href="${pageContext.request.contextPath}/admin/job-edit?id=${job.id}">Sửa</a>
                     </td>
                 </tr>
             </c:forEach>

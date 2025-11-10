@@ -25,22 +25,33 @@ public class UserManageServlet extends HttpServlet {
         request.getRequestDispatcher("/jsp/admin/user-list.jsp").forward(request, response);
     }
 
-    // Xử lý xóa user
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String deleteId = request.getParameter("deleteId");
-        if (deleteId != null && !deleteId.isEmpty()) {
+        // Lấy thông tin từ request
+        String userIdParam = request.getParameter("userId");
+        String statusParam = request.getParameter("status");
+
+        if (userIdParam != null && statusParam != null) {
             try {
-                int id = Integer.parseInt(deleteId);
-                userDAO.deleteUser(id);
+                int userId = Integer.parseInt(userIdParam);
+                int newStatus = Integer.parseInt(statusParam);
+
+                // Lấy user từ database
+                User user = userDAO.getUserById(userId);
+                if (user != null) {
+                    // Cập nhật status
+                    user.setStatus(newStatus);
+                    userDAO.updateUserStatus(user); // cần thêm hàm updateUserStatus trong UserDAO
+                }
+
             } catch (NumberFormatException e) {
                 e.printStackTrace();
             }
         }
 
-        // Sau khi xóa, redirect về trang danh sách
+        // Redirect về danh sách user sau khi thay đổi
         response.sendRedirect(request.getContextPath() + "/admin/users");
     }
 }
